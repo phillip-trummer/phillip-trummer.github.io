@@ -1,0 +1,443 @@
+:root {
+  color-scheme: light;
+  --bg: #f8f8f8;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #5c5c5c;
+  --rule: #d9d9d9;
+  --link: #0f7778;
+  --accent: #d04f3f;
+  --gold: #b88618;
+  --max-width: 720px;
+  --h1-size: clamp(1.45rem, 5vw, 2.35rem);
+  --text-sm: 0.9rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111;
+  --surface: #181818;
+  --text: #f4f4f4;
+  --muted: #b8b8b8;
+  --rule: #343434;
+  --link: #72c7c7;
+  --accent: #ef7b6d;
+  --gold: #e6b84b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--text);
+  text-decoration-color: color-mix(in srgb, var(--text), transparent 65%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  left: 1rem;
+  position: absolute;
+  top: -4rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header,
+.site-main,
+.site-footer {
+  margin-inline: auto;
+  max-width: var(--max-width);
+  padding-inline: 1.25rem;
+}
+
+.site-header {
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  padding-block: 1.65rem;
+}
+
+.brand {
+  color: var(--text);
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.nav a {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"],
+.nav a:hover {
+  color: var(--text);
+}
+
+.theme-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  height: 1.5rem;
+  justify-content: center;
+  padding: 0;
+  width: 1.5rem;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+.icon {
+  fill: none;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 1rem;
+}
+
+:root[data-theme="dark"] .icon-sun,
+:root:not([data-theme="dark"]) .icon-moon {
+  display: none;
+}
+
+.site-main {
+  padding-block: 5rem 4rem;
+}
+
+/* Universal page header: identity + h1 + optional .lead. Used on every page. */
+.page-head {
+  margin-bottom: 3rem;
+}
+
+.identity {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  margin: 0 0 1.1rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: var(--h1-size);
+  line-height: 1.25;
+  margin-bottom: 1.55rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p,
+li {
+  line-height: 1.85;
+}
+
+/* Muted body text: the lead line plus prose paragraphs/lists. Color only;
+   each element keeps its own font-size, so .identity stays small.
+   .post li covers freeform markdown lists inside a blog post. */
+.lead,
+.page > p,
+.post li {
+  color: var(--muted);
+}
+
+.lead {
+  margin: 0;
+}
+
+.section-heading {
+  align-items: end;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  padding-block: 1.25rem;
+}
+
+.focus {
+  margin-bottom: 5rem;
+}
+
+.focus-list {
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.home-focus-list {
+  border-top: 0;
+  margin-top: 0;
+}
+
+.focus-list li {
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  gap: 1.35rem;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  padding: 1.35rem 0;
+}
+
+.focus-list strong {
+  font-size: 0.95rem;
+}
+
+.focus-list p,
+.empty-state {
+  color: var(--muted);
+  margin: 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.muted-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.muted-link:hover {
+  color: var(--text);
+}
+
+.post-list a:hover time {
+  color: var(--text);
+}
+
+.post-list {
+  list-style: none;
+  margin: 0 0 5rem;
+  padding: 0;
+}
+
+.post-list li {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.3rem 0;
+}
+
+.post-list a {
+  align-items: baseline;
+  color: var(--text);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-decoration: none;
+}
+
+.post-list a span {
+  font-weight: 650;
+}
+
+.post-list time {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.post-list p {
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+}
+
+.now {
+  border-top: 1px solid var(--rule);
+  margin-top: 5rem;
+  padding-top: 1.35rem;
+}
+
+.now ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* .page is the universal content wrapper; width comes from .site-main so
+   every page (and the nav/footer) share one column. .post adds prose-list
+   muting on top of .page for freeform markdown bodies. */
+.page h2 {
+  border-top: 1px solid var(--rule);
+  margin-top: 3.2rem;
+  padding-top: 1.35rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.tags li {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1;
+  padding: 0.42rem 0.62rem;
+}
+
+pre {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.94em;
+}
+
+.photo-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photo-grid figure {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.photo-grid img {
+  aspect-ratio: 1.18;
+  background: var(--surface);
+  object-fit: cover;
+  width: 100%;
+}
+
+.photo-grid figcaption {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem;
+}
+
+.photo-grid span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  padding-block: 1.75rem 2.75rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+@media (max-width: 680px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav {
+    justify-content: flex-start;
+  }
+
+  .site-main {
+    padding-block: 3rem 2.5rem;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .post-list a {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-list li {
+    gap: 0.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}

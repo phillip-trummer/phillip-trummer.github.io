@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { siteMeta, sortByDateDesc, withBase } from '../lib/site';
+
+const posts = sortByDateDesc(await getCollection('posts', ({ data }) => !data.draft));
+
+const focusAreas = [
+  {
+    title: 'LLM inference',
+    detail:
+      'During my master\'s thesis I worked on GPU kernel and inference optimization, improving production baselines in end-to-end LLM serving. Along the way I contributed fixes to open-source serving libraries <a href="https://github.com/sgl-project/sglang/pull/37975">SGLang</a> and <a href="https://github.com/flashinfer-ai/flashinfer/pull/4504">FlashInfer</a>.',
+  },
+  {
+    title: 'Agent systems',
+    detail:
+      'My master\'s thesis, accepted as a NeurIPS workshop paper, built an environment for coding agents to optimize GPU kernels over long horizons. It outperformed specialized kernel optimization systems at equal cost, helped by a version-control-style memory that keeps agents productive across sessions.',
+  },
+  {
+    title: 'Software engineering',
+    detail:
+      'Alongside my studies I led product and engineering for Schranner Negotiation Institute\'s <a href="https://platform.schranner.com">AI negotiation training platform</a>, a full-stack application with real-time voice agents.',
+  },
+];
+---
+
+<BaseLayout title={siteMeta.title} description={siteMeta.description}>
+  <div class="page">
+  <header class="page-head">
+    <p class="identity">{siteMeta.identity}</p>
+    <h1>ML Systems Engineering.</h1>
+    <p class="lead">
+      I am an ML systems engineer based in Zurich, focused on LLM inference performance and agent
+      systems. I also bring three years of industry experience in software engineering and
+      technical leadership.
+    </p>
+  </header>
+
+  <section class="focus" aria-labelledby="focus-heading">
+    <div class="section-heading">
+      <p id="focus-heading">Focus</p>
+      <a class="muted-link" href={withBase('/about/')}>about →</a>
+    </div>
+    <ol class="focus-list home-focus-list">
+      {focusAreas.map((item) => (
+        <li>
+          <strong>{item.title}</strong>
+          <p set:html={item.detail} />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {posts.length > 0 && (
+    <>
+      <section class="section-heading">
+        <div>
+          <p>Recent posts</p>
+        </div>
+        <a class="muted-link" href={withBase('/blogs/')}>all →</a>
+      </section>
+      <PostList posts={posts} limit={6} />
+    </>
+  )}
+  </div>
+</BaseLayout>

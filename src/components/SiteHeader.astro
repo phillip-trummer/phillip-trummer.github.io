@@ -1,0 +1,36 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { siteMeta, withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = base && Astro.url.pathname.startsWith(base)
+  ? Astro.url.pathname.slice(base.length) || '/'
+  : Astro.url.pathname;
+
+const navItems = [
+  { href: '/', label: 'home' },
+  { href: '/about/', label: 'about' },
+  { href: '/blogs/', label: 'blogs' },
+  // Kept up to date automatically by the Resume repo's publish-cv workflow.
+  { href: '/Trummer_Phillip_CV.pdf', label: 'cv' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <a class="brand" href={withBase('/')} aria-label={`${siteMeta.name} home`}>
+    <span>{siteMeta.name}</span>
+  </a>
+  <nav class="nav" aria-label="Primary navigation">
+    {navItems.map((item) => (
+      <a href={withBase(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+    <ThemeToggle />
+  </nav>
+</header>
